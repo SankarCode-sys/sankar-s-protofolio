@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sankar Prasad Acharya | Portfolio</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #4e54c8;
+            --secondary-color: #8f94fb;
+            --dark-color: #121212;
+            --light-color: #f8f9fa;
+            --text-dark: #333;
+            --text-light: #f8f9fa;
+            --card-bg-light: #ffffff;
+            --card-bg-dark: #1e1e1e;
+            --transition: all 0.3s ease;
+        }
+
+        .dark-mode {
+            --primary-color: #6c63ff;
+            --secondary-color: #a8a4ff;
+            --bg-color: var(--dark-color);
+            --text-color: var(--text-light);
+            --card-bg: var(--card-bg-dark);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: var(--text-color);
+            transition: var(--transition);
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color, #f8f9fa);
+            color: var(--text-color, var(--text-dark));
+        }
+
+        .main-container {
+            background-color: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin: 2rem auto;
+            padding: 2rem;
+            transition: var(--transition);
+        }
+
+        .dark-mode .main-container {
+            background-color: rgba(30, 30, 30, 0.9);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .navbar {
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            color: white !important;
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.8) !important;
+            font-weight: 500;
+            margin: 0 0.5rem;
+            transition: var(--transition);
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: white !important;
+            transform: translateY(-2px);
+        }
+
+        .hero-section {
+            text-align: center;
+            padding: 3rem 1rem;
+        }
+
+        .profile-img {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border: 5px solid var(--primary-color);
+            border-radius: 50%;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+        }
+
+        .dark-mode .hero-subtitle {
+            color: var(--text-light);
+        }
+
+        .info-card {
+            background-color: var(--card-bg-light);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        .dark-mode .info-card {
+            background-color: var(--card-bg-dark);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .dark-mode .info-card:hover {
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: var(--primary-color);
+        }
+
+        .skill-badge {
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            margin: 0.3rem;
+            display: inline-block;
+            font-size: 0.9rem;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 3rem;
+            margin: 2rem 0;
+        }
+
+        .timeline:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary-color), var(--secondary-color));
+            border-radius: 10px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: -3.4rem;
+            top: 0.5rem;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            border: 4px solid var(--secondary-color);
+        }
+
+        .timeline-date {
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content {
+            background-color: var(--card-bg-light);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .dark-mode .timeline-content {
+            background-color: var(--card-bg-dark);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .email-btn {
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 600;
+            margin: 2rem 0;
+            transition: var(--transition);
+            border: none;
+        }
+
+        .email-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            color: white;
+        }
+
+        .theme-switch {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .theme-switch:hover {
+            transform: rotate(30deg);
+        }
+
+        .theme-icon {
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .site-footer {
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            border-radius: 10px;
+            color: white;
+        }
+
+        .social-links {
+            margin-bottom: 1rem;
+        }
+
+        .social-links a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            margin: 0 0.5rem;
+            color: white;
+            text-align: center;
+            line-height: 40px;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            transform: translateY(-5px);
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem;
+            }
+            
+            .hero-title {
+                font-size: 2.2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .profile-img {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .main-container {
+                margin: 1rem;
+                padding: 1.5rem;
+            }
+            
+            .navbar-nav {
+                background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+                padding: 1rem;
+                border-radius: 10px;
+                text-align: center;
+            }
+        }
+
+        /* Animation */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .floating {
+            animation: float 5s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="light-mode">
+    <!-- Theme Switch -->
+    <div class="theme-switch">
+        <i class="fas fa-moon theme-icon"></i>
+    </div>
+
+    <div class="container main-container">
+        <!-- Navigation -->
+        <nav class="navbar navbar-expand-lg navbar-dark">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="#">Sankar Prasad Acharya</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="#home">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#about">About</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#journey">Journey</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#email">Email Me</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Home Section -->
+        <section id="home" class="hero-section">
+            <img src="./images/43902355-08d4-40a2-965b-e801bb801435.jpeg" alt="Sankar Prasad Acharya" class="profile-img floating">
+            <h1 class="hero-title">Hello, I'm Sankar Prasad Acharya</h1>
+            <p class="hero-subtitle">A B.Tech Student at NIST University</p>
+            
+            <div class="row">
+                <div class="col-md-8 mx-auto">
+                    <div class="info-card">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <p><strong>DOB:</strong> 17 Dec 2005</p>
+                                <p><strong>Location:</strong> Brahmapur, Odisha, India – 760001</p>
+                            </div>
+                            <div class="col-md-6">
+                                <p><strong>Email:</strong> sankarprasadacharjya@gmail.com</p>
+                                <p><strong>Education:</strong> B.Tech (Computer Science)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-5">
+            <h2 class="section-title">About Me</h2>
+            
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="info-card">
+                        <h3>Personal Details</h3>
+                        <p><strong>Name:</strong> Sankar Prasad Acharya</p>
+                        <p><strong>Interests:</strong></p>
+                        <ul>
+                            <li>Poster design</li>
+                            <li>Technology and innovation</li>
+                            <li>Leadership and creative thinking</li>
+                            <li>Problem-solving and team building</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="info-card">
+                        <h3>Core Skills</h3>
+                        <div class="skills-container">
+                            <span class="skill-badge">C</span>
+                            <span class="skill-badge">Python</span>
+                            <span class="skill-badge">HTML</span>
+                            <span class="skill-badge">CSS</span>
+                            <span class="skill-badge">DBMS</span>
+                            <span class="skill-badge">GitHub</span>
+                            <span class="skill-badge">Android Studio</span>
+                            <span class="skill-badge">Canva</span>
+                        </div>
+                        
+                        <h4 class="mt-4">Learning Style</h4>
+                        <p>Hands-on learning through coding, designing, and leading small projects and teams.</p>
+                        
+                        <h4>Career Goal</h4>
+                        <p>To become a successful software developer and eventually a CEO — building solutions that create real-world impact through innovation.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Journey Section -->
+        <section id="journey" class="py-5">
+            <h2 class="section-title">My Journey</h2>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">2005</div>
+                    <div class="timeline-content">
+                        <h4>Born on 17th December</h4>
+                        <p>Brahmapur, Odisha, India</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-date">2008-2016</div>
+                    <div class="timeline-content">
+                        <h4>Saraswati Sishu Mandir</h4>
+                        <p>Started learning at age 3. Built strong foundation in academics and values. Daily prayers and discipline shaped my mindset. Studied up to Class 5.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-date">2016-2021</div>
+                    <div class="timeline-content">
+                        <h4>Gyana Vikash Residential School (GVRS)</h4>
+                        <p>Completed my secondary education with focus on science and technology.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-date">2021-2023</div>
+                    <div class="timeline-content">
+                        <h4>Gyana Vikash Higher Secondary School</h4>
+                        <p>Studied Classes 11 and 12. Made close friendships and focused on career goals. Prepared for the next stage in life.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-date">2023-Present</div>
+                    <div class="timeline-content">
+                        <h4>NIST University, Berhampur</h4>
+                        <p>Currently pursuing B.Tech in Computer Science. Exploring technology and building technical skills. Focused on growth, learning, and future achievement.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Email Section -->
+        <section id="email" class="py-5 text-center">
+            <h2 class="section-title">Get In Touch</h2>
+            <p>Feel free to reach out to me for any inquiries or opportunities</p>
+            <a href="mailto:sankarprasadacharjya@gmail.com" class="email-btn">
+                <i class="fas fa-envelope me-2"></i> Send Email
+            </a>
+        </section>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+            <div class="social-links">
+                <a href="https://github.com/MRPREM31" target="_blank" title="GitHub">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/sankar-prasad-acharya-95716b372" target="_blank" title="LinkedIn">
+                    <i class="fab fa-linkedin"></i>
+                </a>
+                <a href="mailto:sankarprasadacharjya@gmail.com" title="Email">
+                    <i class="fas fa-envelope"></i>
+                </a>
+                <a href="https://www.instagram.com/_sankar2005_" target="_blank" title="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+            </div>
+            <p>Made by <strong>Sankar</strong> | All rights reserved © 2025</p>
+        </footer>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Theme Toggle Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const themeSwitch = document.querySelector('.theme-switch');
+            const themeIcon = document.querySelector('.theme-icon');
+            
+            // Check for saved theme preference
+            if (localStorage.getItem('theme') === 'dark') {
+                document.body.classList.add('dark-mode');
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+            }
+            
+            themeSwitch.addEventListener('click', function() {
+                document.body.classList.toggle('dark-mode');
+                
+                if (document.body.classList.contains('dark-mode')) {
+                    localStorage.setItem('theme', 'dark');
+                    themeIcon.classList.remove('fa-moon');
+                    themeIcon.classList.add('fa-sun');
+                } else {
+                    localStorage.setItem('theme', 'light');
+                    themeIcon.classList.remove('fa-sun');
+                    themeIcon.classList.add('fa-moon');
+                }
+            });
+            
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a.nav-link').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Update active class
+                    document.querySelectorAll('a.nav-link').forEach(link => {
+                        link.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
